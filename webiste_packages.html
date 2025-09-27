@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Commerce Packages — Vedmata Web Designing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root{
+      --bg:#fbfcfe;
+      --card:#ffffff;
+      --muted:#566068;
+      --accent:#d35400;
+      --accent-2:#f08a24;
+      --success:#1e8f5a;
+      --glass: rgba(0,0,0,0.04);
+      --shadow: 0 8px 28px rgba(16,24,40,0.06);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial; margin:0; background:var(--bg); color:#0f1b2d; -webkit-font-smoothing:antialiased}
+    .wrap{max-width:1200px;margin:36px auto;padding:20px}
+
+    header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:20px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff7b4d);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:24px}
+    .brand h1{margin:0;font-size:20px}
+    .brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .tagline{margin-top:8px;color:#3b82f6;font-weight:700}
+
+    .hero{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(15,27,45,0.02);display:flex;gap:18px;align-items:center}
+    .hero-left{flex:1}
+    .hero-right{width:320px}
+    .hero h2{margin:0 0 6px}
+    .muted{color:var(--muted)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{background:#f6f9ff;padding:8px 10px;border-radius:999px;font-size:13px;color:#174ea6;border:1px solid rgba(23,78,166,0.06)}
+
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}
+    .card{
+      background:var(--card);
+      padding:32px 26px 28px 26px;
+      border-radius:22px;
+      box-shadow:0 16px 40px rgba(16,24,40,0.12);
+      border:2px solid #e8f0fe;
+      position:relative;
+      overflow:hidden;
+      min-height:520px;
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform:translateY(-8px);
+      box-shadow:0 24px 60px rgba(16,24,40,0.18);
+    }
+    .divider {
+      height:2px;
+      background:linear-gradient(90deg,#e8f0fe,#d1e7dd,#e8f0fe);
+      margin:20px 0;
+      border-radius:2px;
+    }
+    .festive-text {
+      text-align: center;
+      background: linear-gradient(135deg,#2563eb,#1d4ed8);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+    }
+    .title{
+      font-size:26px;
+      margin:16px 0 6px 0;
+      color:var(--accent);
+      font-weight:900;
+      letter-spacing:0.2px;
+      text-shadow:0 1px 0 #fff2e0;
+    }
+    .subtitle{
+      font-size:17px;
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+    .price{
+      margin:24px 0 14px 0;
+      font-size:26px;
+      font-weight:900;
+      color:var(--accent-2);
+      display:flex;align-items:center;
+      background:linear-gradient(135deg,#fff8e1,#f0f9ff);
+      padding:16px 20px;
+      border-radius:12px;
+      border:2px solid #e8f0fe;
+      box-shadow:0 4px 16px rgba(240,133,36,0.15);
+    }
+    .price del{
+      color:var(--muted);
+      font-size:18px;
+      margin-right:12px;
+      font-weight:400;
+    }
+    .price strong{
+      font-size:32px;
+      color:var(--accent-2);
+      display:inline-block;
+      margin-left:8px;
+      font-weight:900;
+      text-shadow:0 1px 0 #fff2e0;
+    }
+
+    ul.features{list-style:none;padding:0;margin:22px 0 16px}
+    ul.features li{
+      padding:12px 0 12px 0;
+      border-bottom:1px dashed #e3eaf5;
+      font-size:17px;
+      color:#123;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transition:background 0.2s;
+    }
+    ul.features li:last-child{border-bottom:none}
+    ul.features li strong{
+      color:var(--accent);
+      font-weight:800;
+      font-size:17px;
+    }
+
+  .cta{display:flex;gap:18px;margin-top:24px;justify-content:center}
+    .btn{
+      padding:14px 24px;
+      border-radius:14px;
+      border:0;
+      cursor:pointer;
+      font-weight:900;
+      font-size:17px;
+      box-shadow:0 2px 8px rgba(255,186,107,0.08);
+      transition:background 0.2s,box-shadow 0.2s;
+    }
+    .btn-outline{
+      background:transparent;
+      border:2px solid #cfe3ff;
+      color:#0b57a4;
+      font-weight:800;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,#ff8a4a,#ff5a7a);
+      color:#fff;
+      font-weight:900;
+      box-shadow:0 4px 16px rgba(255,90,122,0.12);
+    }
+
+  .note{margin-top:18px;font-size:15px;color:var(--muted);font-style:italic;}
+
+    .compare{margin-top:22px;background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(15,27,45,0.02);box-shadow:var(--shadow)}
+    .why{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .why .box{flex:1;min-width:260px;background:#f8fbff;padding:12px;border-radius:10px;border:1px solid rgba(20,80,160,0.03)}
+    .why h4{margin:0 0 8px}
+    footer{
+      margin-top:40px;
+      text-align:center;
+      color:var(--muted);
+      font-size:16px;
+      background:linear-gradient(90deg,#f8fbff,#fff7e6 80%);
+      padding:24px 0 14px 0;
+      border-radius:16px;
+      box-shadow:0 2px 12px rgba(16,24,40,0.04);
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+
+    @media (max-width:1200px) {
+      .wrap {max-width:98vw; padding:10px;}
+      .pricing {grid-template-columns:1fr 1fr; gap:18px;}
+      .hero {flex-direction:column; gap:12px;}
+      .hero-right {width:100%;}
+      header {flex-direction:column; gap:10px;}
+    }
+    @media (max-width:800px) {
+      .wrap {max-width:100vw; padding:12px;}
+      .pricing {grid-template-columns:1fr; gap:20px;}
+      .card {margin-top:20px; min-height:unset; padding:24px 18px;}
+      .hero {flex-direction:column; gap:16px; padding:20px;}
+      .hero-right {width:100%;}
+      header {flex-direction:column; gap:16px; text-align:center;}
+      .brand {flex-direction:column; text-align:center;}
+      .brand h1 {font-size:24px;}
+      .brand p, .tagline {font-size:16px;}
+      .logo {width:60px; height:60px; font-size:24px;}
+      .title {font-size:28px;}
+      .subtitle {font-size:18px;}
+      .price {font-size:22px;}
+      .price strong {font-size:32px;}
+      .price del {font-size:18px;}
+      ul.features li, ul.features li strong {font-size:16px;}
+      .festive-text {font-size:16px; padding:10px 16px;}
+      .cta .btn {font-size:18px; padding:14px 24px;}
+      footer {font-size:16px; padding:20px 0 16px 0;}
+    }
+    @media (max-width:500px) {
+      .wrap {max-width:100vw; padding:8px;}
+      .pricing {grid-template-columns:1fr; gap:16px;}
+      .card {margin-top:16px; padding:20px 14px;}
+      .hero {flex-direction:column; gap:12px; padding:16px;}
+      .hero-right {width:100%;}
+      header {flex-direction:column; gap:12px; text-align:center;}
+      .brand {flex-direction:column; text-align:center;}
+      .brand h1 {font-size:20px;}
+      .brand p, .tagline {font-size:14px;}
+      .logo {width:52px; height:52px; font-size:20px;}
+      .title {font-size:24px;}
+      .subtitle {font-size:16px;}
+      .price {font-size:20px;}
+      .price strong {font-size:28px;}
+      .price del {font-size:16px;}
+      ul.features li, ul.features li strong {font-size:14px;}
+      .festive-text {font-size:14px; padding:8px 14px;}
+      .cta .btn {font-size:16px; padding:12px 20px;}
+      footer {font-size:14px; padding:16px 0 12px 0;}
+      .chips {gap:6px;}
+      .chip {font-size:12px; padding:6px 10px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <h1>Vedmata Web Designing</h1>
+          <p class="muted">Django E‑Commerce • Scalable & Secure • IITian‑led Team</p>
+          <div class="tagline">3+ years trusted • Served 6+ notable clients in Last 2 months only</div>
+        </div>
+      </div>
+
+      <div style="text-align:right">
+        <div style="font-weight:800;font-size:18px;color:var(--accent)">Navratri & Diwali Offers</div>
+        <div class="muted">No‑Cost EMI available • Limited time festive discount</div>
+      </div>
+    </header>
+
+    <!-- <div class="hero">
+      <div class="hero-left">
+        <h2>Simple. Powerful. Ready for scale.</h2>
+        <p class="muted">Your e‑commerce store built with Django, PostgreSQL and Cloudinary CDN — performance focused, secure, and fully manageable via admin panel.</p>
+
+        <div class="chips">
+          <div class="chip">Fully Dynamic — Unlimited Pages</div>
+          <div class="chip">Admin Panel • Lead Manager</div>
+          <div class="chip">PostgreSQL • Cloudinary CDN</div>
+          <div class="chip">VPS Hosting • Weekly Backups</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div style="background:#fff;padding:12px;border-radius:10px;box-shadow:var(--shadow);border:1px solid rgba(15,27,45,0.03)">
+          <strong style="color:#0f1724">Festive Perks</strong>
+          <ul style="margin:8px 0 0 14px;color:var(--muted)">
+            <li>No‑Cost EMI options</li>
+            <li>Navratri + Diwali discount badge on every plan</li>
+            <li>Priority onboarding for festival signups</li>
+          </ul>
+        </div>
+      </div>
+    </div> -->
+
+    <div style="text-align:center;margin-bottom:32px;">
+    <!-- Our Latest Clients Section -->
+    <div style="margin:0 0 18px 0;">
+      <div style="text-align:center;font-size:1.3em;font-weight:900;color:#d35400;margin-bottom:18px;letter-spacing:1px;">Our Latest Clients</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:38px;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <img src="https://www.foundrfuse.com/static/img/logo.png" alt="FoundrFuse" style="height:54px;max-width:120px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.08));margin-bottom:4px;">
+          <div style="font-size:13px;color:#566068;font-weight:700;">FoundrFuse</div>
+        </div>
+        <div style="text-align:center;">
+          <img src="https://professionalwriters.in/static/img/pw_logo1.ef9934ba5e2e.png" alt="Professional Writers" style="height:54px;max-width:120px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.08));margin-bottom:4px;">
+          <div style="font-size:13px;color:#566068;font-weight:700;">Professional Writers</div>
+        </div>
+        <div style="text-align:center;">
+          <img src="https://www.swastinaturals.com/static/images/logo.png" alt="Swasti Naturals" style="height:54px;max-width:120px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.08));margin-bottom:4px;">
+          <div style="font-size:13px;color:#566068;font-weight:700;">Swasti Naturals</div>
+        </div>
+        <div style="text-align:center;">
+          <img src="https://vedmatawebdesigning.pythonanywhere.com/static/Neem_Karoli_Travellers.png" alt="Neem Karoli Travellers" style="height:54px;max-width:120px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.08));margin-bottom:4px;">
+          <div style="font-size:13px;color:#566068;font-weight:700;">Neem Karoli Travellers</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="height:54px;width:120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#ffb86b,#ff7b7b);border-radius:12px;color:#fff;font-size:1.2em;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,0.08);margin-bottom:4px;">Youthcell UP</div>
+          <div style="font-size:13px;color:#566068;font-weight:700;">Youthcell UP</div>
+        </div>
+      </div>
+    </div>
+      <span style="display:inline-block;background:linear-gradient(90deg,#ffb86b,#ff7b7b);color:#fff;padding:14px 38px;border-radius:999px;font-size:2rem;font-weight:900;letter-spacing:1px;box-shadow:0 4px 24px rgba(255,186,107,0.18);margin-bottom:10px;">Navratri & Diwali Sales</span>
+      <div style="font-size:1.15rem;color:#d35400;font-weight:700;margin-top:8px;">Special festive offers on all packages — Limited time only!</div>
+    </div>
+    <section class="pricing">
+      <!-- Base -->
+      <article class="card">
+        <div class="festive-text"><i class="bi bi-star-fill"></i> Diwali • Navratri Special <i class="bi bi-star-fill"></i></div>
+        <div class="title">Base — Startup Friendly</div>
+        <div class="subtitle">Perfect for small stores & businesses</div>
+        
+        <div class="divider"></div>
+        
+        <div style="margin:0 0 16px 0;text-align:left;">
+          <div style="font-weight:800;color:#d35400;font-size:1.08rem;margin-bottom:12px;"><i class="bi bi-check-circle-fill" style="margin-right:8px;"></i>Base Features Included:</div>
+          <ul style="list-style:none;padding:0;margin:0;background:#f8fbff;padding:16px;border-radius:8px;border:1px solid #e8f0fe;">
+            <li style="margin-bottom:6px;"><i class="bi bi-file-earmark-arrow-up" style="color:#3b82f6;font-size:1.1em;margin-right:8px;"></i>Resume Upload</li>
+            <li style="margin-bottom:6px;"><i class="bi bi-ui-checks" style="color:#1e8f5a;font-size:1.1em;margin-right:8px;"></i>Inquiry Form</li>
+            <li style="margin-bottom:6px;"><i class="bi bi-whatsapp" style="color:#25d366;font-size:1.1em;margin-right:8px;"></i>WhatsApp Chat</li>
+            <li style="margin-bottom:6px;"><i class="bi bi-journal-richtext" style="color:#d35400;font-size:1.1em;margin-right:8px;"></i>Blog CMS</li>
+            <li style="margin-bottom:6px;"><i class="bi bi-envelope-at-fill" style="color:#1e8f5a;font-size:1.1em;margin-right:8px;"></i>2 Official Emails</li>
+            <li style="margin-bottom:6px;"><i class="bi bi-globe2" style="color:#d35400;font-size:1.1em;margin-right:8px;"></i>Domain + SSL</li>
+            <li style="margin-bottom:6px;"><i class="bi bi-palette-fill" style="color:#ff7b4d;font-size:1.1em;margin-right:8px;"></i>Free Logo</li>
+            <li style="margin-bottom:0;"><i class="bi bi-shield-lock-fill" style="color:#0b57a4;font-size:1.1em;margin-right:8px;"></i>Weekly Backups</li>
+          </ul>
+        </div>
+
+        <div class="divider"></div>
+        
+        <div class="price">
+          <div style="flex:1;">
+            <del style="color:#999;font-size:18px;font-weight:400;">₹21,999</del>
+            <strong style="color:#d35400;font-size:36px;margin-left:12px;text-shadow:0 2px 4px rgba(211,84,0,0.2);">₹16,999</strong>
+          </div>
+        </div>
+        <div style="color:#1e8f5a;font-weight:700;font-size:16px;margin-bottom:16px;text-align:center;background:#e8f5e8;padding:8px;border-radius:6px;"><i class="bi bi-credit-card" style="margin-right:6px;"></i>No cost EMI available</div>
+        
+        <div class="divider"></div>
+
+        <ul class="features">
+          <li><i class="bi bi-lightning-charge-fill" style="color:#f08a24;font-size:1.2em;margin-right:6px;"></i><strong>Core:</strong> Fully Dynamic Website (Unlimited Pages)</li>
+          <li><i class="bi bi-person-gear" style="color:#1e8f5a;font-size:1.2em;margin-right:6px;"></i><strong>Admin:</strong> Full Admin Panel (Add/Edit Content, Lead Manager)</li>
+          <li><i class="bi bi-file-earmark-arrow-up" style="color:#3b82f6;font-size:1.2em;margin-right:6px;"></i>Resume Upload + Inquiry Form</li>
+          <li><i class="bi bi-whatsapp" style="color:#25d366;font-size:1.2em;margin-right:6px;"></i>WhatsApp Chat Integration</li>
+          <li><i class="bi bi-journal-richtext" style="color:#d35400;font-size:1.2em;margin-right:6px;"></i>Blog CMS (SEO & Content Ready)</li>
+          <li><i class="bi bi-database-fill-gear" style="color:#6c3483;font-size:1.2em;margin-right:6px;"></i>PostgreSQL Database (Scalable & Secure)</li>
+          <li><i class="bi bi-cloud-arrow-up-fill" style="color:#0b57a4;font-size:1.2em;margin-right:6px;"></i>Cloudinary CDN for Media</li>
+          <li><i class="bi bi-hdd-network-fill" style="color:#f08a24;font-size:1.2em;margin-right:6px;"></i>VPS Hosting (15GB)</li>
+          <li><i class="bi bi-envelope-at-fill" style="color:#1e8f5a;font-size:1.2em;margin-right:6px;"></i>2 Official Emails (10GB each)</li>
+          <li><i class="bi bi-globe2" style="color:#d35400;font-size:1.2em;margin-right:6px;"></i>1 Domain + SSL Setup (1 Year)</li>
+          <li><i class="bi bi-palette-fill" style="color:#ff7b4d;font-size:1.2em;margin-right:6px;"></i>Free Logo Design + 3 Banners</li>
+          <li><i class="bi bi-shield-lock-fill" style="color:#0b57a4;font-size:1.2em;margin-right:6px;"></i>Weekly Database Backups • Personal IITian Support</li>
+          <li><i class="bi bi-tools" style="color:#1e8f5a;font-size:1.2em;margin-right:6px;"></i>1 Year Technical Support & Security Updates</li>
+        </ul>
+
+        <div class="cta">
+          <div style="text-align:center;width:100%;">
+            <a class="btn btn-primary" href="https://wa.me/9506933715?text=I'm%20interested%20in%20the%20Base%20package%20for%20%E2%82%B916%2C999%20-%20Divy%20Mohan%20Singh" target="_blank" style="display:inline-block;width:auto;vertical-align:middle;">
+              <span style="background:#25d366;border-radius:50%;padding:10px 14px;display:inline-block;">
+                <i class="bi bi-whatsapp" style="color:#fff;font-size:2em;vertical-align:middle;"></i>
+              </span>
+            </a>
+            <span style="font-size:1.3em;font-weight:900;color:#f08a24;margin-left:12px;vertical-align:middle;">₹16,999</span>
+            <del style="color:#566068;font-size:1.1em;margin-left:8px;vertical-align:middle;">₹21,999</del>
+            <div style="color:#1e8f5a;font-weight:700;font-size:15px;margin-top:6px;">No cost EMI available</div>
+          </div>
+        </div>
+
+        <div class="note mut ed" style="margin-top:10px;color:var(--muted)">No hidden fees • No‑cost EMI available on request</div>
+      </article>
+
+      <!-- Standard -->
+      <article class="card">
+        <div class="festive-text"><i class="bi bi-lightning-charge-fill"></i> Navratri Special Offer <i class="bi bi-lightning-charge-fill"></i></div>
+        <div class="title">Standard — Growth Ready</div>
+        <div class="subtitle">For growing stores & serious sellers</div>
+        
+        <div class="divider"></div>
+        
+        <div style="margin:0 0 16px 0;text-align:left;">
+          <div style="font-weight:800;color:#d35400;font-size:1.08rem;margin-bottom:12px;"><i class="bi bi-check-circle-fill" style="margin-right:8px;"></i>Base Features Included:</div>
+          <ul style="list-style:none;padding:0;margin:0;background:#f8fbff;padding:12px;border-radius:6px;border:1px solid #e8f0fe;font-size:13px;">
+            <li style="margin-bottom:3px;"><i class="bi bi-check" style="color:#1e8f5a;margin-right:6px;"></i>All Base Features</li>
+          </ul>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="price">
+          <div style="flex:1;">
+            <del style="color:#999;font-size:18px;font-weight:400;">₹29,999</del>
+            <strong style="color:#d35400;font-size:36px;margin-left:12px;text-shadow:0 2px 4px rgba(211,84,0,0.2);">₹24,999</strong>
+          </div>
+        </div>
+        <div style="color:#1e8f5a;font-weight:700;font-size:16px;margin-bottom:16px;text-align:center;background:#e8f5e8;padding:8px;border-radius:6px;"><i class="bi bi-credit-card" style="margin-right:6px;"></i>No cost EMI available</div>
+        
+        <div class="divider"></div>
+
+        <ul class="features">
+          <li><i class="bi bi-check2-circle" style="color:#1e8f5a;font-size:1.2em;margin-right:6px;"></i>Everything in Base</li>
+          <li><i class="bi bi-hdd-network-fill" style="color:#f08a24;font-size:1.2em;margin-right:6px;"></i>Hosting Upgrade: VPS (30GB)</li>
+          <li><i class="bi bi-globe2" style="color:#d35400;font-size:1.2em;margin-right:6px;"></i>1 Domain + SSL (2 Years)</li>
+          <li><i class="bi bi-envelope-at-fill" style="color:#1e8f5a;font-size:1.2em;margin-right:6px;"></i>2 Professional Emails (2 Years)</li>
+          <li><i class="bi bi-box-seam" style="color:#3b82f6;font-size:1.2em;margin-right:6px;"></i>Product Upload (up to 50)</li>
+          <li><i class="bi bi-graph-up-arrow" style="color:#d35400;font-size:1.2em;margin-right:6px;"></i>Advanced SEO Setup + Google Analytics</li>
+          <li><i class="bi bi-star-fill" style="color:#f08a24;font-size:1.2em;margin-right:6px;"></i>Customer Reviews, Wishlist Module</li>
+          <li><i class="bi bi-person-video3" style="color:#0b57a4;font-size:1.2em;margin-right:6px;"></i>Training Session on Website Management (1 Hour)</li>
+          <li><i class="bi bi-palette-fill" style="color:#ff7b4d;font-size:1.2em;margin-right:6px;"></i>Premium Logo + 6 Banners + Social Media Kit</li>
+          <li><i class="bi bi-whatsapp" style="color:#25d366;font-size:1.2em;margin-right:6px;"></i>Priority WhatsApp Support • Weekly DB Backups</li>
+          <li><i class="bi bi-tools" style="color:#1e8f5a;font-size:1.2em;margin-right:6px;"></i>2 Years Technical Support & Security Updates</li>
+        </ul>
+
+        <div class="cta">
+          <div style="text-align:center;width:100%;">
+            <a class="btn btn-primary" href="https://wa.me/9506933715?text=I'm%20interested%20in%20the%20Standard%20package%20for%20%E2%82%B924%2C999%20-%20Divy%20Mohan%20Singh" target="_blank" style="display:inline-block;width:auto;vertical-align:middle;">
+              <span style="background:#25d366;border-radius:50%;padding:10px 14px;display:inline-block;">
+                <i class="bi bi-whatsapp" style="color:#fff;font-size:2em;vertical-align:middle;"></i>
+              </span>
+            </a>
+            <span style="font-size:1.3em;font-weight:900;color:#f08a24;margin-left:12px;vertical-align:middle;">₹24,999</span>
+            <del style="color:#566068;font-size:1.1em;margin-left:8px;vertical-align:middle;">₹29,999</del>
+            <div style="color:#1e8f5a;font-weight:700;font-size:15px;margin-top:6px;">No cost EMI available</div>
+          </div>
+        </div>
+
+        <div class="note mut ed" style="margin-top:10px;color:var(--muted)">Limited Navratri slots — priority onboarding available</div>
+      </article>
+
+      <!-- Premium -->
+      <article class="card">
+        <div class="festive-text"><i class="bi bi-gem"></i> Diwali Premium Deal <i class="bi bi-gem"></i></div>
+        <div class="title">Premium — Scale & Enterprise</div>
+        <div class="subtitle">For high-volume stores and multi‑vendor marketplaces</div>
+        
+        <div class="divider"></div>
+        
+        <div style="margin:0 0 16px 0;text-align:left;">
+          <div style="font-weight:800;color:#d35400;font-size:1.08rem;margin-bottom:12px;"><i class="bi bi-check-circle-fill" style="margin-right:8px;"></i>Base + Standard Included:</div>
+          <ul style="list-style:none;padding:0;margin:0;background:#f8fbff;padding:12px;border-radius:6px;border:1px solid #e8f0fe;font-size:13px;">
+            <li style="margin-bottom:3px;"><i class="bi bi-check" style="color:#1e8f5a;margin-right:6px;"></i>All Standard Features</li>
+          </ul>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="price">
+          <div style="flex:1;">
+            <del style="color:#999;font-size:18px;font-weight:400;">₹42,999</del>
+            <strong style="color:#d35400;font-size:36px;margin-left:12px;text-shadow:0 2px 4px rgba(211,84,0,0.2);">₹34,999</strong>
+          </div>
+        </div>
+        <div style="color:#1e8f5a;font-weight:700;font-size:16px;margin-bottom:16px;text-align:center;background:#e8f5e8;padding:8px;border-radius:6px;"><i class="bi bi-credit-card" style="margin-right:6px;"></i>No cost EMI available</div>
+        
+        <div class="divider"></div>
+
+        <ul class="features">
+          <li><i class="bi bi-check2-circle" style="color:#1e8f5a;font-size:1.2em;margin-right:6px;"></i>Everything in Standard</li>
+          <li><i class="bi bi-hdd-network-fill" style="color:#f08a24;font-size:1.2em;margin-right:6px;"></i>Hosting Upgrade: VPS (50GB)</li>
+          <li><i class="bi bi-globe2" style="color:#d35400;font-size:1.2em;margin-right:6px;"></i>1 Domain + SSL (3 Years)</li>
+          <li><i class="bi bi-envelope-at-fill" style="color:#1e8f5a;font-size:1.2em;margin-right:6px;"></i>3 Professional Emails (3 Years)</li>
+          <li><i class="bi bi-boxes" style="color:#3b82f6;font-size:1.2em;margin-right:6px;"></i>Unlimited Products • Multi‑Vendor Support (Optional)</li>
+          <li><i class="bi bi-gift-fill" style="color:#f08a24;font-size:1.2em;margin-right:6px;"></i>Coupon Codes, Loyalty Program & Offers</li>
+          <li><i class="bi bi-bar-chart-line-fill" style="color:#d35400;font-size:1.2em;margin-right:6px;"></i>Dedicated Analytics Dashboard</li>
+          <li><i class="bi bi-image" style="color:#ff7b4d;font-size:1.2em;margin-right:6px;"></i>Product Mockups (up to 15)</li>
+          <li><i class="bi bi-megaphone-fill" style="color:#0b57a4;font-size:1.2em;margin-right:6px;"></i>Free Digital Marketing Consultation (SEO + Ads Strategy)</li>
+          <li><i class="bi bi-person-video3" style="color:#0b57a4;font-size:1.2em;margin-right:6px;"></i>Admin Training (2 Hours) • Priority Call Support</li>
+          <li><i class="bi bi-rocket-takeoff-fill" style="color:#1e8f5a;font-size:1.2em;margin-right:6px;"></i>Performance Optimization • 3 Years Warranty & Support</li>
+        </ul>
+
+        <div class="cta">
+          <div style="text-align:center;width:100%;">
+            <a class="btn btn-primary" href="https://wa.me/9506933715?text=I'm%20interested%20in%20the%20Premium%20package%20for%20%E2%82%B934%2C999%20-%20Divy%20Mohan%20Singh" target="_blank" style="display:inline-block;width:auto;vertical-align:middle;">
+              <span style="background:#25d366;border-radius:50%;padding:10px 14px;display:inline-block;">
+                <i class="bi bi-whatsapp" style="color:#fff;font-size:2em;vertical-align:middle;"></i>
+              </span>
+            </a>
+            <span style="font-size:1.3em;font-weight:900;color:#f08a24;margin-left:12px;vertical-align:middle;">₹34,999</span>
+            <del style="color:#566068;font-size:1.1em;margin-left:8px;vertical-align:middle;">₹42,999</del>
+            <div style="color:#1e8f5a;font-weight:700;font-size:15px;margin-top:6px;">No cost EMI available</div>
+          </div>
+        </div>
+
+        <div class="note mut ed" style="margin-top:10px;color:var(--muted)">Festive priority onboarding + No‑cost EMI options</div>
+      </article>
+    </section>
+
+    <div class="compare">
+      <h3 style="margin:0;font-size:1.6rem;color:#d35400;font-weight:900;letter-spacing:1px;">
+        Why Choose
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="height:1.6em;vertical-align:middle;margin:0 4px;">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" style="height:1.6em;vertical-align:middle;margin:0 4px;">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original-wordmark.svg" alt="Next.js" style="height:1.6em;vertical-align:middle;margin:0 4px;">
+        & Next.js Over WordPress?
+      </h3>
+      <div class="why" style="margin-top:10px">
+        <div class="box">
+          <h4 style="color:#ff7b4d;font-size:1.2rem;"><i class="bi bi-exclamation-triangle-fill" style="color:#d35400;font-size:1.3em;margin-right:6px;"></i>WordPress Limitations</h4>
+          <ul style="padding-left:18px;margin:0;color:#566068;font-size:1rem;">
+            <li><i class="bi bi-slash-circle" style="color:#d35400;margin-right:6px;"></i>Slows down with too many plugins</li>
+            <li><i class="bi bi-shield-exclamation" style="color:#d35400;margin-right:6px;"></i>Frequent security loopholes</li>
+            <li><i class="bi bi-bar-chart-line" style="color:#d35400;margin-right:6px;"></i>Hard to scale for big business needs</li>
+            <li><i class="bi bi-gear" style="color:#d35400;margin-right:6px;"></i>Less control for custom features</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4 style="color:#1e8f5a;font-size:1.2rem;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" style="height:1.3em;vertical-align:middle;margin-right:6px;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" style="height:1.3em;vertical-align:middle;margin-right:6px;">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original-wordmark.svg" alt="Next.js" style="height:1.3em;vertical-align:middle;margin-right:6px;">
+            <i class="bi bi-lightning-charge-fill" style="color:#1e8f5a;font-size:1.3em;margin-right:6px;"></i>The Power of Django & Next.js
+          </h4>
+          <ul style="padding-left:18px;margin:0;color:#123;font-size:1rem;">
+            <li><i class="bi bi-rocket-takeoff-fill" style="color:#f08a24;margin-right:6px;"></i>Super-fast performance for any size business</li>
+            <li><i class="bi bi-shield-lock-fill" style="color:#1e8f5a;margin-right:6px;"></i>Advanced security keeps your data safe</li>
+            <li><i class="bi bi-search-heart" style="color:#d35400;margin-right:6px;"></i>SEO-friendly for better Google ranking</li>
+            <li><i class="bi bi-person-gear" style="color:#0b57a4;margin-right:6px;"></i>Full admin control, no plugin headaches</li>
+            <li><i class="bi bi-cloud-arrow-up-fill" style="color:#0b57a4;margin-right:6px;"></i>Modern tech trusted by top companies</li>
+            <li><i class="bi bi-globe2" style="color:#d35400;margin-right:6px;"></i>Next.js: Lightning-fast websites, beautiful design, easy updates</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="margin-top:12px;color:#1e8f5a;font-size:1.1rem;font-weight:700;"><i class="bi bi-award-fill" style="color:#f08a24;margin-right:6px;"></i><strong>Extra Perks:</strong> Personal IITian support, weekly DB backups, free logo, priority onboarding during festivals, and flexible payment options.</p>
+    </div>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.btn-primary').forEach(b=>b.addEventListener('click',()=>alert('Thanks! We will reach out to you for next steps.')));
+    document.querySelectorAll('.btn-outline').forEach(b=>b.addEventListener('click',()=>alert('Opening comparison / details.')));
+  </script>
+
+  <footer>
+    Vedmata Web Designing © 2025. All rights reserved.<br>
+    <span style="color:#d35400;font-weight:900;font-size:18px;">Contact: Divy Mohan Singh</span><br>
+    <span style="color:#0b57a4;font-weight:800;font-size:17px;">Phone: 9506933715</span>
+  </footer>
+</body>
+</html>
